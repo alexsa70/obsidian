@@ -6,3 +6,7 @@
 - правила именования;
 - процессные договоренности;
 - компромиссы и их причины.
+
+## Решения
+
+- [[Use .env standing account for the regular-user test fixture]] — отказ от throwaway-Keycloak-юзера в пользу standing `.env`-аккаунта (пароль нового юзера шлётся по email, программно недоступен).
