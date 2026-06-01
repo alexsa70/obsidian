@@ -4,7 +4,8 @@
 
 ## Активные проекты
 
-- [[02 Projects/project-playwright-ui-automation-tests]]
+- [[02 Projects/project-api-automation-tests]]
+- [[02 Projects/project-ui-automation-tests]]
 
 ## Рекомендуемый формат имени
 

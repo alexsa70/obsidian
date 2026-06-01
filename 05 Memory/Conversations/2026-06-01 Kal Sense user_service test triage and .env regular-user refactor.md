@@ -35,14 +35,26 @@
 - Refactor safety proven by a 13-file smoke + per-failure `git stash` A/B: every failure classified **PRE-EXISTING**, none a regression.
 - Backend contract claims grounded in `~/workspace/backend` source (user_manager `services/user_manager.py`, `security_manager.py`, `schemas/manager.py`, `storage_routes.py`).
 
+## Public-endpoint coverage (verified at session end)
+
+- The user-service has **9 public endpoints** (NOT 11 — `generate_signed_url` and `configure_ldap` are not public; `Docs/coverage-plans/user.md` was corrected 11→9 with an out-of-scope note). See [[Use .env standing account for the regular-user test fixture]].
+- **9/9 public endpoints have green, smoke-marked positive (happy-path) tests** — verified by scanning client methods + tests. Added `@pytest.mark.smoke` to `TestUnlockResetMfa` (the only positive set missing it). Nothing to add for positive coverage.
+- Depth caveat: still functional-level only; 12-dim taxonomy (`coverage-plans/user.md`) leaves `B/C/D/E/H/I/J/K` GAPs on the covered endpoints (field validation, concurrency, side-effects, error handling).
+
+## Outcome / state
+
+- **Committed & pushed**: branch `user_service/testmo-import/pass-csv`, commit `6a06b99` (amended; 9 files — 2 conftest, `user_client`, 4 tests modified, `test_generate_signed_url` deleted, `coverage-plans/user.md`). Pushed to `origin`.
+- **PR to `main`**: body drafted at `/tmp/pr-body-user-service.md`; **not yet opened** — `gh` CLI is not authenticated (run `gh auth login`, then `gh pr create --base main --body-file /tmp/pr-body-user-service.md`). GitHub compare link: https://github.com/kaleidoo-ai/qa/pull/new/user_service/testmo-import/pass-csv
+- **TestMO CSVs** (gitignored artifacts, not committed): first = 9 PASS; second `testmo_import_user_service_session2_full_columns.csv` = 9 session cases (exclude the 6291/6293 rows on import if they already exist in TestMO).
+
 ## Follow-ups
 
 - **Bugs to file** (KS): (1) not-found → 400 instead of 404 across 5 user endpoints (delete/get/get_by_id/unlock/reset_mfa); (2) `generate_signed_url` 422 — `GenerateURL` schema missing `user`/`org_id` → endpoint unusable via gateway (now untracked by any test); (3) optional — admin (Administrators role) rejected by unlock/reset_mfa gate (`role.name != "admin"`) despite contract allowing Administrators.
 - **Pre-existing failures surfaced (non-user_service)**: `principals` 422 contract drift (`test_edit_files_permissions`, `test_get_file_permissions::everyone`); `test_get_file_details_org_member_can_read` 400; `test_regular_user_cannot_create_agent` 200 vs 401/403.
-- **Pending repo work**: final commit (7 changed files: 2 conftest, user_client, 3 tests modified, 1 test deleted) + update the TestMO import CSV (Delete user async; unlock/reset_mfa happy + negatives; 404 cases). Cleanup: consolidate the duplicated `safe_super_admin_headers` into `user_service/conftest.py`; remove now-stale `xfail` markers in `products_service/test_rbac.py` (3 xpass).
+- **Cleanup / not-yet-done**: open the PR (gh auth); consolidate the duplicated `safe_super_admin_headers` into `user_service/conftest.py`; remove now-stale `xfail` markers in `products_service/test_rbac.py` (3 xpass); negative-coverage gaps remain for create/update/get_all/get_roles.
 
 ## References
 
 - `~/workspace/QA/api-tests/tests/user_service/` (changed tests)
 - `~/workspace/backend/user_manager/src/services/{user_manager,security_manager}.py`, `schemas/manager.py`, `api/routes/storage_routes.py`
-- Related: [[project-playwright-ui-automation-tests]]
+- Related: [[project-api-automation-tests]]

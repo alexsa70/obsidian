@@ -1,8 +1,8 @@
-# Playwright UI automation tests
+# UI automation tests
 
 ## Summary
 
-Проект для автоматизации UI-проверок с помощью `Playwright`, чтобы быстрее ловить регрессии, стабилизировать релизы и сократить ручной smoke/regression.
+Проект для автоматизации UI-проверок, чтобы быстрее ловить регрессии в пользовательских сценариях, стабилизировать релизы и сократить объем ручного smoke/regression.
 
 ## Status
 
@@ -13,7 +13,7 @@
 
 ## Goals
 
-- Построить понятный и поддерживаемый набор UI e2e-тестов.
+- Построить понятный и поддерживаемый набор UI autotests.
 - Покрыть критические пользовательские сценарии.
 - Сделать тесты надежными для локального запуска и CI.
 - Свести к минимуму flaky-поведение.
@@ -42,8 +42,8 @@
 
 - [[01 System/AI Workflow]]
 - [[01 System/Karpathy Style Prompting]]
-- [[04 Knowledge/playwright-testing-strategy]]
-- [[04 Knowledge/playwright-project-scope]]
+- [[04 Knowledge/ui-testing-strategy]]
+- [[04 Knowledge/ui-automation-project-scope]]
 
 ## Related Notes
 
@@ -52,6 +52,6 @@
 
 ## Next Steps
 
-- Определить первый smoke-набор сценариев.
+- Определить первый smoke-набор UI-сценариев.
 - Добавить ссылку на репозиторий, когда он будет выбран.
 - Зафиксировать conventions по locators, fixtures и retries.

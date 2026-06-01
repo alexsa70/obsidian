@@ -1,8 +1,8 @@
-# Playwright project scope
+# UI automation project scope
 
 ## Purpose
 
-Определить, что именно автоматизирует проект `Playwright UI automation tests`, а что пока остается вне его границ.
+Определить, что именно автоматизирует проект `UI automation tests`, а что пока остается вне его границ.
 
 ## In Scope
 
